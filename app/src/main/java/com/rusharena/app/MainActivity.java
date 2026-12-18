@@ -57,8 +57,16 @@ public class MainActivity extends AppCompatActivity {
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
 
         webView.setBackgroundColor(0xFF090B12);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setVerticalScrollBarEnabled(false);
+
+        // Disable accidental pull-to-refresh while scrolling up/down in pages & modals
+        swipeRefresh.setEnabled(false);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
