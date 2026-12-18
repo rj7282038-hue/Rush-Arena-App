@@ -31,6 +31,8 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import com.google.firebase.messaging.FirebaseMessaging;
+
 public class MainActivity extends AppCompatActivity {
 
     private static final String CHANNEL_ID = "rush_arena_alerts_v2";
@@ -38,6 +40,7 @@ public class MainActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private SwipeRefreshLayout swipeRefresh;
     private ValueCallback<Uri[]> fileUploadCallback;
+    private String fcmToken = "";
 
     private final ActivityResultLauncher<Intent> fileChooserLauncher =
         registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -54,6 +57,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
     public class AndroidBridge {
+        @JavascriptInterface
+        public String getFcmToken() {
+            return fcmToken != null ? fcmToken : "";
+        }
+
         @JavascriptInterface
         public void showNotification(String title, String message) {
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
@@ -114,6 +122,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         createNotificationChannel();
+
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
+            if (task.isSuccessful() && task.getResult() != null) {
+                fcmToken = task.getResult();
+            }
+        });
 
         webView = findViewById(R.id.webView);
         progressBar = findViewById(R.id.progressBar);

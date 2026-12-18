@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "802290398452",
+    "project_id": "rush-arena-23465",
+    "storage_bucket": "rush-arena-23465.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:802290398452:android:8e38c391a867eabc715aa1",
+        "android_client_info": {
+          "package_name": "com.rusharena.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARROS_3h_KrtyvVsPwCcExEUP3s_G3x3o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
