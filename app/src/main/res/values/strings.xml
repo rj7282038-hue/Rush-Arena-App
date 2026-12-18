@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">Rush Arena</string>
     <!-- Apna live Render website URL yahan daalein -->
-    <string name="app_url">https://rush-arena-ybrv.onrender.com/</string>
+    <string name="app_url">https://rush-arena-ybrv.onrender.com</string>
 </resources>
